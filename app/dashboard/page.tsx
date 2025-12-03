@@ -4,7 +4,7 @@ import { supabaseServer } from "@/lib/supabaseServer";
 export default async function DashboardPage() {
   const supabase = supabaseServer();
 
-  const { data: courses } = await supabase
+  const { data: courses } = await (await supabase)
     .from("courses")
     .select("*")
     .eq("published", true)
